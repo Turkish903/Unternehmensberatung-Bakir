@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="de" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Unternehmensberatung Bakir</title>
+  <meta name="description" content="Unternehmensberatung Bakir unterstützt KMU mit klaren Vertriebsprozessen, Leadgenerierung und Terminaufbau in Karlsruhe und darüber hinaus." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect x=%272%27 y=%272%27 width=%2760%27 height=%2760%27 rx=%2718%27 fill=%270f6a6e%27/%3E%3Cpath d=%27M18 45V18H31.5C37.7 18 42 21 42 26.2C42 29.8 39.9 32.4 35.9 33.5L43.8 45H35.7L29 34.8H24.5V45H18Z%27 fill=%27white%27/%3E%3Cpath d=%27M24.5 29.7H30.5C33.7 29.7 35.5 28.4 35.5 26C35.5 23.5 33.7 22.2 30.5 22.2H24.5V29.7Z%27 fill=%27%23d7e4e2%27/%3E%3C/svg%3E">
+  <link href="https://assets.calendly.com/assets/external/widget.css" rel="stylesheet">
+  <link rel="preconnect" href="https://api.fontshare.com">
+  <link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&f[]=zodiak@400,700&display=swap" rel="stylesheet">
+  <style>
+    :root, [data-theme="light"] {
+      --text-xs: clamp(0.75rem, 0.7rem + 0.25vw, 0.875rem);
+      --text-sm: clamp(0.875rem, 0.8rem + 0.35vw, 1rem);
+      --text-base: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
+      --text-lg: clamp(1.125rem, 1rem + 0.75vw, 1.5rem);
+      --text-xl: clamp(1.5rem, 1.2rem + 1.25vw, 2.25rem);
+      --text-2xl: clamp(2rem, 1.2rem + 2.5vw, 3.5rem);
+      --space-1: 0.25rem; --space-2: 0.5rem; --space-3: 0.75rem; --space-4: 1rem; --space-5: 1.25rem; --space-6: 1.5rem; --space-7: 1.75rem; --space-8: 2rem; --space-10: 2.5rem; --space-12: 3rem; --space-16: 4rem; --space-20: 5rem; --space-24: 6rem;
+      --color-bg: #f7f6f2; --color-surface: #fbfaf7; --color-surface-2: #f1eee8; --color-surface-offset: #ebe7df; --color-border: #d4d1ca; --color-divider: #ddd8d0;
+      --color-text: #27241d; --color-text-muted: #6d6b66; --color-text-faint: #9f9a91; --color-text-inverse: #fbfaf7;
+      --color-primary: #0f6a6e; --color-primary-hover: #0b4d50; --color-primary-highlight: #d7e4e2;
+      --radius-sm: 0.375rem; --radius-md: 0.75rem; --radius-lg: 1rem; --radius-xl: 1.5rem;
+      --shadow-sm: 0 2px 8px rgba(36, 32, 24, 0.06); --shadow-md: 0 10px 30px rgba(36, 32, 24, 0.10);
+      --content: 1180px; --font-body: 'Satoshi', Inter, sans-serif; --font-display: 'Zodiak', Georgia, serif; --transition: 180ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    [data-theme="dark"] {
+      --color-bg: #171614; --color-surface: #1c1b19; --color-surface-2: #23211f; --color-surface-offset: #2b2926; --color-border: #393734; --color-divider: #2d2b28;
+      --color-text: #ece7dc; --color-text-muted: #b4afa5; --color-text-faint: #8a857c; --color-text-inverse: #151412;
+      --color-primary: #63a8ad; --color-primary-hover: #8dc0c4; --color-primary-highlight: #243538; --shadow-sm: 0 2px 8px rgba(0,0,0,0.24); --shadow-md: 0 12px 36px rgba(0,0,0,0.35);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { min-height: 100vh; background: var(--color-bg); color: var(--color-text); font-family: var(--font-body); font-size: var(--text-base); line-height: 1.6; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+    img, svg { display: block; max-width: 100%; }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; border: 0; background: none; cursor: pointer; }
+    .container { width: min(calc(100% - 2rem), var(--content)); margin: 0 auto; }
+    .skip-link { position: absolute; left: 1rem; top: -3rem; background: var(--color-primary); color: var(--color-text-inverse); padding: .75rem 1rem; border-radius: var(--radius-sm); z-index: 1000; }
+    .skip-link:focus { top: 1rem; }
+    .site-header { position: sticky; top: 0; z-index: 50; backdrop-filter: blur(14px); background: color-mix(in srgb, var(--color-bg) 82%, transparent); border-bottom: 1px solid color-mix(in srgb, var(--color-text) 12%, transparent); }
+    .nav { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); padding: var(--space-4) 0; }
+    .brand { display: flex; align-items: center; gap: .875rem; font-weight: 700; }
+    .brand-mark { width: 2.5rem; height: 2.5rem; border-radius: 0.8rem; background: var(--color-primary); color: var(--color-text-inverse); display: grid; place-items: center; box-shadow: var(--shadow-sm); }
+    .brand-mark svg { width: 1.2rem; height: 1.2rem; }
+    .brand-text small { display: block; font-size: var(--text-xs); letter-spacing: .08em; text-transform: uppercase; color: var(--color-text-muted); }
+    .nav-links { display: flex; align-items: center; gap: var(--space-5); font-size: var(--text-sm); }
+    .nav-links a { color: var(--color-text-muted); }
+    .nav-actions { display: flex; align-items: center; gap: .75rem; }
+    .theme-toggle { width: 2.75rem; height: 2.75rem; border-radius: 999px; border: 1px solid color-mix(in srgb, var(--color-text) 12%, transparent); background: var(--color-surface); display: grid; place-items: center; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; min-height: 3rem; padding: .85rem 1.2rem; border-radius: 999px; font-size: var(--text-sm); font-weight: 700; transition: transform var(--transition), background var(--transition), color var(--transition), border-color var(--transition); }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-primary { background: var(--color-primary); color: var(--color-text-inverse); }
+    .btn-primary:hover { background: var(--color-primary-hover); }
+    .btn-secondary { background: var(--color-surface); color: var(--color-text); border: 1px solid color-mix(in srgb, var(--color-text) 12%, transparent); }
+    .hero { padding: clamp(4rem, 10vw, 7rem) 0 var(--space-20); }
+    .hero-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: var(--space-10); align-items: center; }
+    .eyebrow { display: inline-flex; align-items: center; gap: .5rem; padding: .45rem .8rem; border-radius: 999px; background: var(--color-primary-highlight); color: var(--color-primary); font-size: var(--text-xs); letter-spacing: .08em; text-transform: uppercase; font-weight: 700; margin-bottom: var(--space-5); }
+    h1, h2, h3 { font-family: var(--font-display); line-height: 1.08; letter-spacing: -0.03em; }
+    h1 { font-size: var(--text-2xl); max-width: 11ch; margin-bottom: var(--space-5); }
+    h2 { font-size: var(--text-xl); }
+    .hero p, .section-head p, .card p, .proof-item p, .process-step p, details p, .contact-card p, .contact-form p, footer p, .legal-panel p, .legal-panel li { color: var(--color-text-muted); }
+    .hero p { max-width: 58ch; margin-bottom: var(--space-6); }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: .875rem; margin-bottom: var(--space-8); }
+    .hero-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-4); }
+    .stat, .card, .contact-card, .contact-form, .legal-panel { padding: var(--space-6); border-radius: var(--radius-xl); background: var(--color-surface); border: 1px solid color-mix(in srgb, var(--color-text) 10%, transparent); box-shadow: var(--shadow-sm); }
+    .stat strong { display: block; font-size: var(--text-lg); margin-bottom: .25rem; }
+    .stat span { color: var(--color-text-muted); font-size: var(--text-sm); }
+    .hero-card { background: linear-gradient(180deg, var(--color-surface), var(--color-surface-2)); border: 1px solid color-mix(in srgb, var(--color-text) 10%, transparent); border-radius: calc(var(--radius-xl) + .25rem); padding: var(--space-8); box-shadow: var(--shadow-md); position: relative; overflow: hidden; }
+    .hero-card::after { content: ""; position: absolute; inset: auto -10% -20% auto; width: 12rem; height: 12rem; border-radius: 50%; background: color-mix(in srgb, var(--color-primary) 18%, transparent); filter: blur(16px); }
+    .mini-label { font-size: var(--text-xs); color: var(--color-text-muted); text-transform: uppercase; letter-spacing: .08em; margin-bottom: var(--space-4); }
+    .pipeline, .proof-list, .contact-points, form, .legal-panels, .footer-links { display: grid; gap: var(--space-4); }
+    .pipeline-step { display: grid; grid-template-columns: auto 1fr auto; gap: var(--space-4); align-items: center; padding: var(--space-4); border-radius: var(--radius-lg); background: color-mix(in srgb, var(--color-bg) 30%, var(--color-surface)); border: 1px solid color-mix(in srgb, var(--color-text) 8%, transparent); }
+    .step-number { width: 2.2rem; height: 2.2rem; border-radius: 999px; background: var(--color-primary); color: var(--color-text-inverse); display: grid; place-items: center; font-weight: 700; font-size: var(--text-sm); }
+    .pipeline-step strong { display: block; }
+    .pipeline-step span { color: var(--color-text-muted); font-size: var(--text-sm); }
+    .step-tag { font-size: var(--text-xs); color: var(--color-primary); background: var(--color-primary-highlight); padding: .35rem .65rem; border-radius: 999px; font-weight: 700; }
+    section { padding: clamp(3.5rem, 8vw, 6rem) 0; }
+    .section-head { margin-bottom: var(--space-8); }
+    .section-head h2 { margin-bottom: var(--space-3); }
+    .services-grid, .proof-grid, .faq-grid, .footer-grid, .process-grid, .contact-wrap, .legal-panels { display: grid; gap: var(--space-5); }
+    .services-grid, .process-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .proof-grid, .faq-grid, .contact-wrap { grid-template-columns: 1fr 1fr; }
+    .card h3 { font-size: var(--text-lg); margin-bottom: var(--space-3); }
+    .card ul { list-style: none; display: grid; gap: .65rem; }
+    .card li::before { content: "• "; color: var(--color-primary); font-weight: 700; }
+    .proof-panel { padding: var(--space-8); border-radius: var(--radius-xl); background: var(--color-surface-2); border: 1px solid color-mix(in srgb, var(--color-text) 10%, transparent); }
+    .proof-item { padding-bottom: var(--space-4); border-bottom: 1px solid var(--color-divider); }
+    .proof-item:last-child { border-bottom: 0; padding-bottom: 0; }
+    .proof-item strong { display: block; margin-bottom: .35rem; }
+    .process { background: linear-gradient(180deg, color-mix(in srgb, var(--color-primary) 4%, var(--color-bg)), var(--color-bg)); border-block: 1px solid color-mix(in srgb, var(--color-text) 8%, transparent); }
+    .process-step { position: relative; padding: var(--space-6); }
+    .process-step::before { content: attr(data-step); display: inline-block; margin-bottom: var(--space-4); font-size: var(--text-xs); color: var(--color-primary); background: var(--color-primary-highlight); padding: .35rem .7rem; border-radius: 999px; font-weight: 700; }
+    details { background: var(--color-surface); border: 1px solid color-mix(in srgb, var(--color-text) 10%, transparent); border-radius: var(--radius-lg); padding: var(--space-5); }
+    summary { list-style: none; font-weight: 700; cursor: pointer; }
+    summary::-webkit-details-marker { display: none; }
+    .contact-points { list-style: none; margin-top: var(--space-5); }
+    .contact-points li span { display: block; color: var(--color-text-muted); font-size: var(--text-sm); }
+    .field { display: grid; gap: .5rem; }
+    label { font-size: var(--text-sm); font-weight: 700; }
+    input, textarea { width: 100%; border-radius: .95rem; border: 1px solid color-mix(in srgb, var(--color-text) 12%, transparent); background: var(--color-bg); color: var(--color-text); padding: .95rem 1rem; min-height: 3.2rem; }
+    textarea { min-height: 9rem; resize: vertical; }
+    input:focus-visible, textarea:focus-visible, button:focus-visible, a:focus-visible, summary:focus-visible { outline: 2px solid var(--color-primary); outline-offset: 2px; }
+    .checkbox-row { display: flex; gap: .7rem; align-items: flex-start; font-size: var(--text-sm); color: var(--color-text-muted); }
+    .checkbox-row input { width: 1rem; min-height: 1rem; margin-top: .2rem; }
+    .legal-note { color: var(--color-text-muted); font-size: var(--text-xs); }
+
+    .calendly-shell {
+      background: linear-gradient(180deg, var(--color-surface), var(--color-surface-2));
+      border: 1px solid color-mix(in srgb, var(--color-text) 10%, transparent);
+      border-radius: calc(var(--radius-xl) + .25rem);
+      padding: var(--space-5);
+      box-shadow: var(--shadow-sm);
+    }
+    .calendly-inline-widget {
+      min-width: 320px;
+      height: 760px;
+      border-radius: 1rem;
+      overflow: hidden;
+    }
+
+    .legal { border-top: 1px solid color-mix(in srgb, var(--color-text) 8%, transparent); }
+    .legal-panel h3 { font-size: var(--text-lg); margin-bottom: var(--space-3); }
+    .legal-panel ul { padding-left: 1rem; display: grid; gap: .5rem; }
+    footer { padding: var(--space-10) 0 var(--space-12); border-top: 1px solid color-mix(in srgb, var(--color-text) 8%, transparent); }
+    .footer-grid { grid-template-columns: 1.2fr .8fr .8fr; align-items: start; }
+    footer ul { list-style: none; display: grid; gap: .6rem; }
+    footer p, footer li, footer a { color: var(--color-text-muted); font-size: var(--text-sm); }
+    .footer-links a { text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--color-text) 20%, transparent); text-underline-offset: .18rem; }
+    @media (max-width: 980px) {
+      .hero-grid, .proof-grid, .contact-wrap, .footer-grid, .faq-grid, .services-grid, .process-grid, .legal-panels { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+      .hero-stats { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .container { width: min(calc(100% - 1.25rem), var(--content)); }
+      .nav { padding: .9rem 0; }
+      .brand-text strong { font-size: .95rem; }
+      .hero-card, .contact-card, .contact-form, .card, .proof-panel, .legal-panel, .stat { padding: var(--space-5); }
+      .hero-actions { flex-direction: column; align-items: stretch; }
+      .btn { width: 100%; }
+    }
+    @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; transition: none !important; } }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Zum Inhalt springen</a>
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="#top" aria-label="Unternehmensberatung Bakir Startseite">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="2" y="2" width="60" height="60" rx="18" fill="currentColor"/>
+            <path d="M18 45V18H31.5C37.7 18 42 21 42 26.2C42 29.8 39.9 32.4 35.9 33.5L43.8 45H35.7L29 34.8H24.5V45H18Z" fill="white"/>
+            <path d="M24.5 29.7H30.5C33.7 29.7 35.5 28.4 35.5 26C35.5 23.5 33.7 22.2 30.5 22.2H24.5V29.7Z" fill="%23d7e4e2"/>
+            <path d="M46.5 18V45" stroke="white" stroke-width="3.2" stroke-linecap="round" opacity="0.95"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <small>Vertrieb für KMU</small>
+          <strong>Unternehmensberatung Bakir</strong>
+          <small style="display:block; color:var(--color-text-muted); font-size:var(--text-xs); letter-spacing:.08em; text-transform:uppercase; margin-top:.1rem;">Vertrieb für KMU</small>
+        </span>
+      </a>
+      <nav class="nav-links" aria-label="Hauptnavigation">
+        <a href="#leistungen">Leistungen</a>
+        <a href="#vorteile">Vorteile</a>
+        <a href="#ablauf">Ablauf</a>
+        <a href="#faq">FAQ</a>
+        <a href="#kontakt">Kontakt</a>
+        <a href="#terminbuchung">Calendly</a>
+        <a href="#impressum">Impressum</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="theme-toggle" type="button" data-theme-toggle aria-label="Dark Mode umschalten">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <a class="btn btn-primary" href="#kontakt">Erstgespräch</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow">Strukturierter Vertrieb für KMU</span>
+          <h1>Mehr qualifizierte Gespräche. Weniger Zufall im Vertrieb.</h1>
+          <p>Unternehmensberatung Bakir unterstützt kleine und mittlere Unternehmen dabei, ihren Vertrieb klarer aufzustellen, passende Anfragen zu gewinnen und aus Kontakten verlässlich echte Verkaufsgespräche zu machen.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#kontakt">Kostenloses Erstgespräch</a>
+            <a class="btn btn-secondary" href="#leistungen">Leistungen ansehen</a>
+          </div>
+          <div class="hero-stats" aria-label="Vorteile auf einen Blick">
+            <div class="stat"><strong>Klarer Prozess</strong><span>Von Erstkontakt bis Terminstruktur.</span></div>
+            <div class="stat"><strong>Mehr Fokus</strong><span>Keine unnötige Komplexität, nur relevante Schritte.</span></div>
+            <div class="stat"><strong>B2B-orientiert</strong><span>Seriöser Auftritt für KMU und Dienstleister.</span></div>
+          </div>
+        </div>
+        <aside class="hero-card" aria-label="Vertriebsprozess Beispiel">
+          <p class="mini-label">Beispielhafter Ablauf</p>
+          <div class="pipeline">
+            <div class="pipeline-step"><span class="step-number">1</span><div><strong>Analyse</strong><span>Ist-Zustand, Angebot, Zielgruppe und Engpässe prüfen.</span></div><span class="step-tag">Start</span></div>
+            <div class="pipeline-step"><span class="step-number">2</span><div><strong>Vertriebsstruktur</strong><span>Klare Ansprache, Prozesse und Terminlogik definieren.</span></div><span class="step-tag">System</span></div>
+            <div class="pipeline-step"><span class="step-number">3</span><div><strong>Umsetzung</strong><span>Leadaufbau, Kontaktaufnahme und Nachverfolgung verbessern.</span></div><span class="step-tag">Wachstum</span></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="leistungen">
+      <div class="container">
+        <div class="section-head">
+          <h2>Leistungen</h2>
+          <p>Die Seite ist auf konkrete B2B-Leistungen ausgerichtet, damit Besucher schnell verstehen, wobei du hilfst und warum sich ein Erstgespräch lohnt.</p>
+        </div>
+        <div class="services-grid">
+          <article class="card"><h3>Vertriebsanalyse</h3><p>Wir schauen auf Angebot, Zielgruppe, aktuelle Ansprache und vorhandene Lücken im Vertriebsprozess.</p><ul><li>Analyse der aktuellen Situation</li><li>Bewertung von Chancen und Engpässen</li><li>Klare Handlungsempfehlungen</li></ul></article>
+          <article class="card"><h3>Lead- und Terminaufbau</h3><p>Ein sauberer Vertriebsprozess hilft dabei, aus Sichtbarkeit und Kontaktpunkten konkrete Termine zu entwickeln.</p><ul><li>Zielgruppengerechte Ansprache</li><li>Nachfasslogik und Terminstruktur</li><li>Praktische Vertriebsunterstützung</li></ul></article>
+          <article class="card"><h3>Begleitung im Alltag</h3><p>Damit neue Prozesse nicht nur auf dem Papier gut aussehen, werden sie in den betrieblichen Alltag übersetzt.</p><ul><li>Umsetzbare Schritte statt Theorie</li><li>Klare Prioritäten für kleine Teams</li><li>Seriöser Außenauftritt im Vertrieb</li></ul></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="vorteile" style="display:none;">
+      <div class="container">
+        <div class="section-head">
+          <h2>Warum diese Seite funktioniert</h2>
+          <p>Die Struktur folgt bewährten Anforderungen moderner B2B-Websites: klare Hierarchie, scannbare Inhalte, Vertrauen und eine direkte Handlungsaufforderung.</p>
+        </div>
+        <div class="proof-grid">
+          <div class="proof-panel">
+            <p class="mini-label">Für Entscheider schnell erfassbar</p>
+            <div class="proof-list">
+              <div class="proof-item"><strong>Klare Nutzenkommunikation</strong><p>Schon im oberen Bereich wird verständlich, was du für KMU konkret verbesserst.</p></div>
+              <div class="proof-item"><strong>Scannbare Inhaltsblöcke</strong><p>Kurze Abschnitte, klare Titel und strukturierte Karten helfen beim schnellen Lesen.</p></div>
+              <div class="proof-item"><strong>Vertrauensaufbau</strong><p>Der Stil ist sachlich, seriös und auf B2B-Gespräche ausgerichtet statt auf überladene Werbung.</p></div>
+            </div>
+          </div>
+          <div class="proof-panel">
+            <p class="mini-label">Direkt einsatzbereit</p>
+            <div class="proof-list">
+              <div class="proof-item"><strong>Vollständige Kontaktdaten</strong><p>Deine Anschrift, Telefonnummer und E-Mail sind bereits in die Seite eingetragen.</p></div>
+              <div class="proof-item"><strong>Impressum integriert</strong><p>Die Betreiberangaben sind direkt auf der Website eingebunden.</p></div>
+              <div class="proof-item"><strong>Datenschutzhinweise vorbereitet</strong><p>Die Seite enthält bereits einen DSGVO-orientierten Kontaktformular- und Datenschutzbereich.</p></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="process" id="ablauf">
+      <div class="container">
+        <div class="section-head">
+          <h2>Ablauf</h2>
+          <p>Der Prozessbereich macht die Zusammenarbeit greifbar und nimmt Unsicherheit im Erstkontakt.</p>
+        </div>
+        <div class="process-grid">
+          <article class="process-step" data-step="Schritt 01"><h3>Erstgespräch</h3><p>Wir besprechen kurz, wo dein Vertrieb gerade steht, welche Zielgruppe du ansprechen willst und wo die größten Hebel liegen.</p></article>
+          <article class="process-step" data-step="Schritt 02"><h3>Strategische Einordnung</h3><p>Darauf aufbauend entsteht ein klarer Plan für Ansprache, Leadstruktur, Terminierung und Prioritäten im Tagesgeschäft.</p></article>
+          <article class="process-step" data-step="Schritt 03"><h3>Umsetzung</h3><p>Die nächsten Schritte werden praktisch vorbereitet, damit dein Vertrieb nicht nur geplant, sondern spürbar verbessert wird.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="kontakt">
+      <div class="container contact-wrap">
+        <div class="contact-card">
+          <p class="mini-label">Kontakt</p>
+          <h2>Unverbindlich anfragen</h2>
+          <p style="margin-top: 1rem;">Nimm Kontakt auf, wenn du deinen Vertrieb klarer strukturieren, mehr qualifizierte Gespräche führen und deine Ansprache im KMU-Bereich professioneller aufstellen möchtest.</p>
+          <ul class="contact-points">
+            <li><strong>Unternehmensname</strong><span>Unternehmensberatung Bakir</span></li>
+            <li><strong>Inhaber</strong><span>Gökhan Bakir</span></li>
+            <li><strong>E-Mail</strong><span><a href="mailto:goekhan.bakir19003@gmail.com?subject=Anfrage%20%7C%20Unternehmensberatung%20Bakir">goekhan.bakir19003@gmail.com</a></span></li>
+            <li><strong>Telefon</strong><span><a href="tel:+4915292612283">0152/92612283</a></span></li>
+            <li><strong>Anschrift</strong><span>Gondelsheimer Str. 14 B, 76139 Karlsruhe, Deutschland</span></li>
+          </ul>
+        </div>
+        <div class="contact-form">
+          <form>
+            <div class="field"><label for="name">Name</label><input id="name" name="name" type="text" placeholder="Ihr Name" required /></div>
+            <div class="field"><label for="firma">Firma</label><input id="firma" name="firma" type="text" placeholder="Firmenname" /></div>
+            <div class="field"><label for="email">E-Mail</label><input id="email" name="email" type="email" placeholder="name@firma.de" required /></div>
+            <div class="field"><label for="nachricht">Nachricht</label><textarea id="nachricht" name="nachricht" placeholder="Wobei benötigen Sie Unterstützung?" required></textarea></div>
+            <label class="checkbox-row" for="privacy-consent"><input id="privacy-consent" name="privacy-consent" type="checkbox" required /><span>Ich habe die Datenschutzerklärung gelesen und stimme der Verarbeitung meiner Angaben zur Bearbeitung meiner Anfrage zu.</span></label>
+            <button class="btn btn-primary" type="submit">Anfrage senden</button>
+            <p class="legal-note">Pflichtfelder sind auf Name, E-Mail und Nachricht beschränkt, um nur erforderliche Daten abzufragen.</p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+
+    <section id="terminbuchung">
+      <div class="container">
+        <div class="section-head">
+          <h2>Termin direkt buchen</h2>
+          <p>Wenn du lieber direkt einen Gesprächstermin reservieren möchtest, kannst du hier sofort einen passenden Zeitpunkt im Kalender auswählen.</p>
+        </div>
+        <div class="calendly-shell">
+          <div class="calendly-inline-widget" data-url="https://calendly.com/goekhanb?hide_gdpr_banner=1"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="legal" id="impressum">
+      <div class="container">
+        <div class="section-head">
+          <h2>Impressum & Datenschutz</h2>
+          <p>Die Pflichtangaben für deine Unternehmenswebsite sind direkt auf der Seite integriert.</p>
+        </div>
+        <div class="legal-panels">
+          <article class="legal-panel">
+            <h3>Impressum</h3>
+            <p><strong>Angaben gemäß § 5 TMG</strong></p>
+            <p>Unternehmensberatung Bakir<br>Inhaber: Gökhan Bakir<br>Gondelsheimer Str. 14 B<br>76139 Karlsruhe<br>Deutschland</p>
+            <p><strong>Kontakt</strong><br>Telefon: 0152/92612283<br>E-Mail: <a href="mailto:goekhan.bakir19003@gmail.com">goekhan.bakir19003@gmail.com</a></p>
+            <p><strong>Steuernummer</strong><br>35047/15844</p>
+            <p><strong>Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV</strong><br>Gökhan Bakir<br>Gondelsheimer Str. 14 B<br>76139 Karlsruhe</p>
+          </article>
+
+          <article class="legal-panel" id="datenschutz">
+            <h3>Datenschutzerklärung</h3>
+            <p>Der Schutz Ihrer persönlichen Daten ist uns wichtig. Personenbezogene Daten werden auf dieser Website nur im technisch notwendigen Umfang sowie zur Bearbeitung Ihrer Kontaktanfrage verarbeitet.</p>
+            <ul>
+              <li><strong>Verantwortlicher:</strong> Gökhan Bakir, Gondelsheimer Str. 14 B, 76139 Karlsruhe, Deutschland, E-Mail: goekhan.bakir19003@gmail.com, Telefon: 0152/92612283</li>
+              <li><strong>Hosting und Server-Logfiles:</strong> Beim Aufruf der Website können durch den Hosting-Anbieter technisch erforderliche Informationen wie IP-Adresse, Datum und Uhrzeit des Zugriffs, Browsertyp, Betriebssystem und Referrer erhoben werden. Diese Verarbeitung dient der technischen Bereitstellung, Stabilität und Sicherheit der Website.</li>
+              <li><strong>Kontaktaufnahme:</strong> Wenn Sie uns per Kontaktformular oder E-Mail kontaktieren, verarbeiten wir Ihre Angaben zur Bearbeitung Ihrer Anfrage und für mögliche Anschlussfragen.</li>
+              <li><strong>Verarbeitete Daten:</strong> Name, E-Mail-Adresse, Nachrichteninhalt sowie freiwillig übermittelte weitere Informationen wie Firmenname.</li>
+              <li><strong>Zweck der Verarbeitung:</strong> Bearbeitung von Kontaktanfragen, Geschäftsanbahnung und Kommunikation mit Interessenten.</li>
+              <li><strong>Rechtsgrundlagen:</strong> Art. 6 Abs. 1 lit. b DSGVO bei vorvertraglichen oder vertragsbezogenen Anfragen sowie Art. 6 Abs. 1 lit. f DSGVO bei allgemeinen Anfragen auf Grundlage des berechtigten Interesses an einer effizienten Kommunikation. Für den Einsatz von Calendly wird je nach Einbindung zusätzlich eine Einwilligung nach Art. 6 Abs. 1 lit. a DSGVO eingeholt.</li>
+              <li><strong>Speicherdauer:</strong> Die Daten werden nur so lange gespeichert, wie es zur Bearbeitung Ihrer Anfrage erforderlich ist oder gesetzliche Aufbewahrungspflichten bestehen.</li>
+              <li><strong>Empfänger:</strong> Eine Weitergabe an Dritte erfolgt nur, wenn dies gesetzlich erlaubt ist oder für die technische Bereitstellung der Website beziehungsweise den E-Mail-Empfang erforderlich ist. Bei Terminbuchungen über Calendly können Daten an Calendly, LLC übermittelt werden.</li>
+              <li><strong>Calendly:</strong> Wenn Sie einen Termin über das eingebettete Calendly-Widget buchen, werden Ihre Angaben wie Name, E-Mail-Adresse und weitere im Buchungsprozess eingegebene Informationen an Calendly übermittelt. Calendly verarbeitet diese Daten als Auftragsverarbeiter auf Grundlage seines Data Processing Addendums und kann Daten in die USA übertragen. Calendly ist nach dem EU-U.S. Data Privacy Framework zertifiziert.</li>
+              <li><strong>Ihre Rechte:</strong> Sie haben das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Datenübertragbarkeit sowie Widerspruch gegen die Verarbeitung Ihrer personenbezogenen Daten im Rahmen der gesetzlichen Vorgaben.</li>
+              <li><strong>Beschwerderecht:</strong> Sie haben das Recht, sich bei einer Datenschutzaufsichtsbehörde über die Verarbeitung Ihrer personenbezogenen Daten zu beschweren.</li>
+            </ul>
+            <p class="legal-note">Hinweis: Falls später zusätzliche externe Dienste wie Terminbuchung, Analyse-Tools, eingebettete Karten, WhatsApp-Widgets oder Cookie-Tracking genutzt werden, muss diese Datenschutzerklärung entsprechend erweitert werden.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-grid">
+      <div>
+        <div class="brand" style="margin-bottom: 1rem;">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="2" y="2" width="60" height="60" rx="18" fill="currentColor"/>
+              <path d="M18 45V18H31.5C37.7 18 42 21 42 26.2C42 29.8 39.9 32.4 35.9 33.5L43.8 45H35.7L29 34.8H24.5V45H18Z" fill="white"/>
+              <path d="M24.5 29.7H30.5C33.7 29.7 35.5 28.4 35.5 26C35.5 23.5 33.7 22.2 30.5 22.2H24.5V29.7Z" fill="currentColor"/>
+              <path d="M46.5 18V45" stroke="white" stroke-width="3.2" stroke-linecap="round" opacity="0.95"/>
+            </svg>
+          </span>
+          <span class="brand-text"><small>Unternehmensberatung</small><strong>Bakir</strong></span>
+        </div>
+        <p>Seriöse Vertriebsunterstützung für KMU mit klarer Struktur, verständlicher Kommunikation und einem professionellen Erstauftritt.</p>
+      </div>
+      <div class="footer-links">
+        <strong>Navigation</strong>
+        <a href="#leistungen">Leistungen</a>
+        <a href="#ablauf">Ablauf</a>
+        <a href="#faq">FAQ</a>
+        <a href="#kontakt">Kontakt</a>
+        <a href="#terminbuchung">Calendly</a>
+      </div>
+      <div class="footer-links">
+        <strong>Rechtliches</strong>
+        <a href="#impressum">Impressum</a>
+        <a href="#datenschutz">Datenschutzerklärung</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const root = document.documentElement;
+      const button = document.querySelector('[data-theme-toggle]');
+      let mode = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      root.setAttribute('data-theme', mode);
+      const renderIcon = () => {
+        button.innerHTML = mode === 'dark'
+          ? '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="5"></circle><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"></path></svg>'
+          : '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>';
+      };
+      renderIcon();
+      button.addEventListener('click', function () {
+        mode = mode === 'dark' ? 'light' : 'dark';
+        root.setAttribute('data-theme', mode);
+        renderIcon();
+      });
+      const form = document.querySelector('form');
+      form?.setAttribute('action', 'mailto:goekhan.bakir19003@gmail.com');
+      form?.setAttribute('method', 'post');
+      form?.setAttribute('enctype', 'text/plain');
+      form?.addEventListener('submit', function () {
+        alert('Ihr E-Mail-Programm wird geöffnet, damit die Anfrage gesendet werden kann.');
+      });
+    })();
+  </script>
+  <script src="https://assets.calendly.com/assets/external/widget.js" async></script>
+  <script src="https://assets.calendly.com/assets/external/widget.js" async></script>
+</body>
+</html>
